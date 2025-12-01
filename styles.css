@@ -1,101 +1,213 @@
-*{
+* {
     margin: 0;
-    padding: 0%;
+    padding: 0;
     box-sizing: border-box;
 }
+
 body {
-    width: 100vw;
-    height: 100vh;
     background-color: black;
     color: white;
-    padding:  20px 20px;
+    height: 100vh;
+    width: 100vw;
     overflow: hidden;
-
 }
 
-.top {
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.3s ease;
+    z-index: 999;
+}
+
+.modal-content {
+    background: #ffffff;
+    padding: 25px 35px;
+    border-radius: 12px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    animation: drop 0.3s ease;
+}
+
+.modal-content h2 {
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    outline: none;
+    margin-bottom: 10px;
+    transition: 0.2s;
+}
+
+.modal-content input:focus {
+    border-color: #4f7cff;
+}
+
+#text {
+    color: red;
+    font-size: 14px;
+    height: 18px;
+    margin-bottom: 10px;
+}
+
+#saveNameBtn {
+    padding: 10px 20px;
+    background: #4f7cff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+#saveNameBtn:hover {
+    background: #375dd3;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes drop {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+#againBtnAndText {
     display: flex;
     justify-content: space-between;
-}
-.top button {
-    padding: 10px 20px;
-    font-size: 20px;
-    background-color: #222;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-h1 {
-    text-align: center;
-    margin-top: 70px;
-    font-size: 60px;
-}
-.line {
-    width: 100%;
-    height: 5px;
-    background-color: white;
-    margin: 20px 0;
-    margin-top: 50px;
-    position: relative;
-    
-}
-.box {
-    position: absolute;
-  width: 100px;
-  height: 100px;
-  background-color: white;
-  font-size: 80px;
-  color: black;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  top: 43%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-}
-
-.bottom {
-    display: flex;
-    width: 100%;
-    height: 60%;
-   
-}
-.left , .right {
-   flex: 1;
-   
-}
-.left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    padding: 20px;
 }
-input {
-    width: 30%;
-    padding: 10px;
-    font-size: 26px;
-    border: none;
-    border-radius: 10px;
+
+#againBtnAndText .btnDiv button,
+#resetBtn {
+    padding: 10px 35px;
+    font-size: 18px;
+}
+
+#resetBtnDiv {
+    margin: 5px 0 0 20px;
+}
+
+#heading h1 {
     text-align: center;
-}
- 
-button{
     margin-top: 20px;
-    padding: 10px 20px;
-    font-size: 20px;
-    background-color: #222;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+
 }
-.right {
+
+#lineAndBoxDiv {
+    margin-top: 80px;
+    position: relative;
+}
+
+#lineAndBoxDiv #line {
+    height: 1px;
+    border: 2px solid white;
+}
+
+#lineAndBoxDiv #box {
+    min-width: 110px;
+    height: 100px;
+    background-color: rgb(206, 206, 206);
+    font-size: 100px;
+    color: black;
+    font-weight: 900;
+    padding: 10px;
+    position: absolute;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-size: 30px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -59%);
+    text-align: center;
+}
+
+#inputAndText {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: 50%;
+    margin-top: 20px;
+}
+
+
+#inputAndBtn {
+    display: flex;
+    flex-direction: column;
     gap: 20px;
+}
+
+
+#inputAndBtn #input {
+    width: 100px;
+    height: 50px;
+    padding-left: 25px;
+    font-size: 20px;
+    background-color: white;
+}
+
+
+#inputAndBtn #checkBtn {
+    padding: 10px;
+    font-size: 18px;
+}
+
+#scoringText {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 20px;
+}
+
+#gameFooter {
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    color: #ccc;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+@media (max-width:500px) {
+    #inputAndText {
+        justify-content: center;
+        flex-direction: column;
+        gap: 50px;
+        margin-top: 60px;
+        text-align: center;
+    }
 }
